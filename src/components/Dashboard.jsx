@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import CollegeCard from './CollegeCard';
 import '../styles/dashboard.css';
 import axios from 'axios';
@@ -17,7 +17,7 @@ const Dashboard = ({ onLogout }) => {
   }, []);
 
 
-  const loadCollegeData = () => {
+  const loadCollegeData = useCallback(() => {
     setLoading(true);
     try {
       const savedData = localStorage.getItem('collegeData');
@@ -70,7 +70,7 @@ const Dashboard = ({ onLogout }) => {
     } finally {
       setLoading(false);
     }
-  };
+  },[]);
 
   const showMessage = (type, text) => {
     setMessage({ type, text });
